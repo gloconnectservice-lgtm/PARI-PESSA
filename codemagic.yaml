@@ -1,0 +1,23 @@
+workflows:
+  android-apk:
+    name: Avant-Match APK
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: Générer le dossier Android
+        script: |
+          flutter create --platforms=android --org com.avantmatch --project-name avant_match .
+          rm -rf test
+      - name: Permission Internet et nom de l'application
+        script: |
+          M=android/app/src/main/AndroidManifest.xml
+          perl -pi -e 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $M
+          perl -pi -e 's|android:label="avant_match"|android:label="Avant-Match"|' $M
+      - name: Dépendances
+        script: flutter pub get
+      - name: Construire l'APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk

@@ -1,0 +1,17 @@
+name: avant_match
+description: Analyse de paris sportifs, sans prise de paris.
+publish_to: none
+version: 1.1.0+2
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  supabase_flutter: ^2.8.0
+  url_launcher: ^6.3.0
+
+flutter:
+  uses-material-design: true
